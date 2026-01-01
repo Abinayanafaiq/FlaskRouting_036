@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flask Post Example</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Login Form</h1>
+        <form method="POST" action="{{ url_for('login') }}">
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" placeholder="Enter username" required>
+            
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" placeholder="Enter password" required>
+            
+            <button type="submit">Login</button>
+            <button type="button" onclick="sayHello()" style="background-color: #6c757d; margin-top: 0.5rem;">Say Hello</button>
+        </form>
+
+        {% if username %}
+            <div class="result">
+                <h2>Welcome!</h2>
+                <p>Hello, {{ username }}! You have successfully logged in.</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
